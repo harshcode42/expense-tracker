@@ -8,3 +8,11 @@ htmlcov/
 .env
 expenses.csv
 expenses.json
+
+# Old project files
+/expense.py
+/account.py
+/api_fetch.py
+/cleaned_post.json
+/cleaned_posts.json
+/1NPDPRO5.DOC
