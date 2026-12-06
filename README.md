@@ -1,59 +1,109 @@
-Expense Tracker
-A Python command-line application for recording and managing personal expenses. Supports expense categorization, spending summaries, input validation, and persistent data handling.
+# Expense Tracker
 
-Requirements
-Python 3.13+
-pytest
-pytest-cov
-Installation
+A Python-based command-line application for managing personal expenses. It provides expense recording, category-wise tracking, spending summaries, and input validation.
+
+## Requirements
+
+- Python 3.13+
+- pytest
+- pytest-cov
+
+## Installation
+
 Clone the repository:
 
+```bash
 git clone https://github.com/harshcode42/expense-tracker.git
 cd expense-tracker
-Create and activate a virtual environment:
+```
 
-Windows (PowerShell)
+Create a virtual environment:
 
+```bash
 python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```powershell
 .venv\Scripts\Activate.ps1
-Install the project and its dependencies:
+```
 
-pip install -r requirements.txt
-pip install -e .
-pip install pytest pytest-cov
-Usage
-Start the application:
+Install dependencies and the package:
 
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e .
+```
+
+## Usage
+
+Run the application:
+
+```bash
 python -m expense_tracker.main
-The application provides an interactive CLI for adding expenses, viewing recorded expenses, calculating total spending, and generating category-wise reports.
+```
 
-Testing
+The application provides an interactive menu for adding expenses, listing transactions, calculating total expenses, and generating category-wise reports.
+
+## Testing
+
 Run the test suite:
 
+```bash
 python -m pytest -v
-Measure test coverage:
+```
 
+Run tests with coverage:
+
+```bash
 python -m pytest --cov=expense_tracker --cov-report=term-missing
-The current test suite contains 15 tests with 94% code coverage.
+```
 
-Project Structure
-src/
-└── expense_tracker/
-    ├── __init__.py
-    ├── models.py
-    ├── ledger.py
-    └── main.py
+Current test results:
 
-tests/
-├── test_expense.py
-└── test_main.py
+- Tests: 15 passed
+- Code coverage: 94%
 
-pyproject.toml
-requirements.txt
-Implementation
-The application follows an object-oriented design using Expense, Category, and Ledger classes.
+## Implementation
 
-The project uses Python dataclasses, type hints, exception handling, logging, and automated testing with pytest.
+The application uses an object-oriented design built around three core classes:
 
-Author
+- `Expense` - Represents an individual expense.
+- `Category` - Represents an expense category.
+- `Ledger` - Manages expenses and generates reports.
+
+Additional implementation details include:
+
+- Python dataclasses
+- Type hints
+- Exception handling
+- Logging
+- pytest-based automated testing
+- src/ package layout
+
+## Project Structure
+
+```text
+expense-tracker/
+├── src/
+│   └── expense_tracker/
+│       ├── __init__.py
+│       ├── models.py
+│       ├── ledger.py
+│       └── main.py
+├── tests/
+│   ├── test_expense.py
+│   └── test_main.py
+├── pyproject.toml
+├── requirements.txt
+└── README.md
+```
+
+## Author
+
 Harshwardhan Suryavanshi
+
+## Repository
+
+https://github.com/harshcode42/expense-tracker
