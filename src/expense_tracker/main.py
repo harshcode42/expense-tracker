@@ -8,25 +8,6 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-# import csv
-# import json
-
-# FIELDNAMES = ["id", "date", "amount", "category", "description"]
-
-# expenses = []
-# def add_expenses():
-#     expense = {
-#         "id": len(expenses) + 1,
-#         "date": input("Date: ").strip(),
-#         "amount": get_valid_amount(),
-#         "category": input("Category: ").strip(),
-#         "description": get_valid_description(),
-#     }
-
-#     expenses.append(expense)
-#     print("Expense added successfully")
-
-ledger = Ledger()
 
 def get_valid_amount() -> float:
     while True:
@@ -72,79 +53,6 @@ def add_expense(ledger) -> None:
 
     ledger.add_expense(expense)
     print("Expense added successfully.")
-
-# def total_expenses():
-#     if not expenses:
-#         print("No expenses found!")
-#         return
-#     try:
-#         total = sum(float(item["amount"]) for item in expenses)
-#         print(f"Total Expenses: ₹{total:.2f}")
-
-#     except(ValueError, KeyError) as error:
-#         print("Unable to calculate total!", error)
-
-       
-# def list_expenses():
-#     if not expenses:
-#         print("No data found!")
-#         return
-
-#     for expense in expenses:
-#         print(
-#             f"{expense['id']} | "
-#             f"{expense['date']} | "
-#             f"{expense['amount']} | "
-#             f"{expense['category']} | "
-#             f"{expense['description']} | "
-#         )
-
-# def save_json(filename= "expenses.json"):
-#     try:
-#         with open(filename, "w", encoding="utf-8") as file:
-#             json.dump(expenses, file, indent=2)
-
-#         print("Expenses saved successfully.")
-#     except OSError as error:
-#         print("File saving fail!", error)
-
-# def load_json(filename="expenses.json"):
-#     global expenses
-
-#     try:
-#         with open(filename, "r", encoding="utf-8") as file:
-#             expenses = json.load(file)
-#         print(f"Expenses loaded from {filename}")
-
-#     except FileNotFoundError:
-#         print(f"File not found: {filename}")
-#     except json.JSONDecodeError:
-#         print("JSON file is invalid or corrupted!")
-
-# def save_csv(filename= "expenses.csv"):
-#     try:
-#         with open(filename, "w", newline="", encoding="utf-8") as file:
-#             writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
-#             writer.writeheader()
-#             writer.writerows(expenses)
-
-#         print(f"Expenses saved successfully.")
-
-#     except OSError as error:
-#         print("File saving fail!", error)
-
-# def load_csv(filename="expenses.csv"):
-#     global expenses
-
-#     try:
-#         with open(filename, "r", newline="", encoding="utf-8") as file:
-#             reader = csv.DictReader(file)
-#             expenses = list(reader)
-#         print(f"Expenses loaded from {filename}")
-
-#     except FileNotFoundError:
-#         print(f"File not found: {filename}")
-
 
 def main():
     ledger = Ledger()
